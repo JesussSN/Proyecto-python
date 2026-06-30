@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sitio de captura empleados</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  </head>
+  <body>
+    <div class="card">
+      <h1>Empleado</h1>
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for category, message in messages %}
+            <div class="alert alert-{{ category }}">{{ message }}</div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+
+      <form method="post">
+        <label for="name">Nombre empleado</label>
+        <input id="name" name="name" type="text" value="{{ name }}" required>
+
+        <label for="email">Correo institucional</label>
+        <input id="email" name="email" type="email" value="{{ email }}" required>
+
+        <label for="age">Edad</label>
+        <input id="age" name="age" type="number" min="18" value="{{ age }}" required>
+
+        <label for="monthly_salary">Salario mensual</label>
+        <input id="monthly_salary" name="monthly_salary" type="number" min="0" step="0.01" value="{{ monthly_salary }}" required>
+
+        <label for="message">Motivo de captura</label>
+        <textarea id="message" name="message" rows="5" required>{{ message }}</textarea>
+
+        <button type="submit">Enviar</button>
+      </form>
+
+      {% if summary %}
+        <div class="summary">
+          <h2>Datos recibidos</h2>
+          <p><strong>Nombre:</strong> {{ summary.name }}</p>
+          <p><strong>Correo:</strong> {{ summary.email }}</p>
+          <p><strong>Edad:</strong> {{ summary.age }}</p>
+          <p><strong>Salario mensual:</strong> {{ summary.monthly_salary }}</p>
+          <p><strong>Salario anual:</strong> {{ summary.annual_salary }}</p>
+          <p><strong>Mensaje:</strong></p>
+          <p>{{ summary.message | nl2br }}</p>
+        </div>
+      {% endif %}
+    </div>
+  </body>
+</html>
