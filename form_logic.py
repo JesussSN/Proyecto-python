@@ -79,9 +79,9 @@ class ContactProcessor:
             errors.append("El nombre no puede estar vacío.")
 
         if not self.contact_data.normalized_email():
-            errors.append("El correo no puede estar vacío.")
+            errors.append("El correo institucional no puede estar vacío.")
         elif not self._is_email_valid():
-            errors.append("El correo no tiene un formato válido.")
+            errors.append("El correo institucional no tiene un formato válido.")
 
         if not self.contact_data.normalized_age():
             errors.append("La edad no puede estar vacía.")
